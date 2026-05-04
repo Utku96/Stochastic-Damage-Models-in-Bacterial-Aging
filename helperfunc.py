@@ -159,7 +159,7 @@ def run_sweep_fd(smethod, c_label, c_range, x_label, x_range, fixed_params, seed
     f_eps = fixed_params.get('eps', 0.1)
     f_gam = fixed_params.get('gam', 0.1)
     f_sig = fixed_params.get('sig', 0.1)
-    run_num = 10000      
+    run_num = 1000      
 
 
     for i, c_val in enumerate(c_range):
@@ -235,9 +235,9 @@ def run_sweep_fdqp(smethod, c_label, c_range, x_label, x_range, fixed_params, se
 def plot_heatmap(x_vals, y_vals, matrix, x_label, y_label, title, cmap=None):
     plt.rcParams.update({
     'font.size': 13,           
-    'axes.labelsize': 13,      
-    'xtick.labelsize': 10,     
-    'ytick.labelsize': 10,     
+    'axes.labelsize': 15,      
+    'xtick.labelsize': 12,     
+    'ytick.labelsize': 12,     
     'legend.fontsize': 10,     
     'axes.titlesize': 14       
 })
@@ -246,11 +246,11 @@ def plot_heatmap(x_vals, y_vals, matrix, x_label, y_label, title, cmap=None):
     y_str = [f"{y:.2f}" for y in y_vals]
     df = pd.DataFrame(matrix, index=y_str, columns=x_str)
     if cmap == None:
-        sns.heatmap(df, annot=True, fmt=".2f", cmap="viridis", vmin=0, vmax=25)
+        sns.heatmap(df, annot=False, fmt=".2f", cmap="viridis", vmin=0, vmax=25)
     else:
-        sns.heatmap(df, annot=True, fmt=".2f", cmap=cmap)
+        sns.heatmap(df, annot=False, fmt=".2f", cmap=cmap)
 
-    plt.title(title)
+    ##plt.title(title)
     plt.xlabel(x_label)
     plt.ylabel(y_label)
     plt.gca().invert_yaxis()
