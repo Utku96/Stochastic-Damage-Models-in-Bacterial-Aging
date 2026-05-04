@@ -234,12 +234,12 @@ def run_sweep_fdqp(smethod, c_label, c_range, x_label, x_range, fixed_params, se
 
 def plot_heatmap(x_vals, y_vals, matrix, x_label, y_label, title, cmap=None):
     plt.rcParams.update({
-    'font.size': 13,           
-    'axes.labelsize': 15,      
-    'xtick.labelsize': 12,     
-    'ytick.labelsize': 12,     
-    'legend.fontsize': 10,     
-    'axes.titlesize': 14       
+    'font.size': 20,           
+    'axes.labelsize': 20,      
+    'xtick.labelsize': 16,     
+    'ytick.labelsize': 16,     
+    'legend.fontsize': 15,     
+    'axes.titlesize': 20       
 })
     plt.figure(figsize=(10, 8))
     x_str = [f"{x:.2f}" for x in x_vals]
